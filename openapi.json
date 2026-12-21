@@ -91,7 +91,7 @@
     {
       "name": "premium",
       "x-displayName": "Premium odds",
-      "description": "Premium odds. A second, deeper odds product beside the Standard odds: a much wider market list for every event (player, period and alternative-line markets among them), a record of each price move, and live prices pushed while a match is on. Ids are our own, and an event carries `fixtureId` when one of our fixtures' odds references name it. It is included on Business and Enterprise during the introductory period; any other key, and every widget key, MCP key and the AI chat, receives 403 entitlement_required. In play, the sports that /v2/premium-odds/sports lists are served live, covering each market type that has cleared our quality review (further types follow as they clear it). For the same sports, REST also serves the time before kick-off: an event first appears with its principal markets and gets its full list roughly 48 hours ahead (its `coverage` shows which), and pre-match prices are not streamed. Outright and racing endpoints respond too, though what they list is thin or empty until collection grows. If a 503 premium_unavailable arrives with Retry-After, premium odds are momentarily down at our end; wait that many seconds and try again. Premium ids (for sports, competitions, events, markets, selections, market types, outrights and races) are issued by us in their own numbering, unrelated to /v2/fixtures ids; an event's `fixtureId` is one of our fixtures, set from exact odds references, or for boxing and MMA from both fighters' names (see the 2026-12-21 changelog entry). Live changes arrive on the premiumOdds:live, premiumOdds:live:{sport} and premiumOdds:event:{id} WebSocket channels. The prices come from a third party and are given as information only, never as betting advice. 18+ · Gamble responsibly."
+      "description": "Premium odds. A second, deeper odds product beside the Standard odds: a much wider market list for every event (player, period and alternative-line markets among them), a record of each price move, and live prices pushed while a match is on. Ids are our own, and an event carries `fixtureId` when one of our fixtures' odds references name it. It is in beta, open on Business and Enterprise at no extra charge; after the beta, Business keeps it with the $299-a-month add-on and Enterprise keeps it in the plan. Any other key, and every widget key, MCP key and the AI chat, receives 403 entitlement_required. In play, the sports that /v2/premium-odds/sports lists are served live, covering each market type that has cleared our quality review (further types follow as they clear it). For the same sports, REST also serves the time before kick-off: an event first appears with its principal markets and gets its full list roughly 48 hours ahead (its `coverage` shows which), and pre-match prices are not streamed. Outright and racing endpoints respond too, though what they list is thin or empty until collection grows. If a 503 premium_unavailable arrives with Retry-After, premium odds are momentarily down at our end; wait that many seconds and try again. Premium ids (for sports, competitions, events, markets, selections, market types, outrights and races) are issued by us in their own numbering, unrelated to /v2/fixtures ids; an event's `fixtureId` is one of our fixtures, set from exact odds references, or for boxing and MMA from both fighters' names (see the 2026-12-21 changelog entry). Live changes arrive on the premiumOdds:live, premiumOdds:live:{sport} and premiumOdds:event:{id} WebSocket channels. The prices come from a third party and are given as information only, never as betting advice. 18+ · Gamble responsibly."
     },
     {
       "name": "tracking",
@@ -36469,7 +36469,7 @@
           "premium"
         ],
         "summary": "Premium sports",
-        "description": "Lists each sport that has premium odds, with how many events are in play (`liveEvents`), how many have not started (`prematchEvents`) and how many outrights are open. The counts are what we hold now, not a promise of coverage; `kind` says whether a sport is match, outright or racing.\n\n**Note:** Start here: the slugs this returns are the values the `sport` parameter takes on the other premium endpoints.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Lists each sport that has premium odds, with how many events are in play (`liveEvents`), how many have not started (`prematchEvents`) and how many outrights are open. The counts are what we hold now, not a promise of coverage; `kind` says whether a sport is match, outright or racing.\n\n**Note:** Start here: the slugs this returns are the values the `sport` parameter takes on the other premium endpoints.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -36655,7 +36655,7 @@
           "premium"
         ],
         "summary": "Premium competitions",
-        "description": "Pages through the competitions of one sport that have premium odds, optionally narrowed to a region.\n\n**Note:** Page with `meta.nextCursor`: pass it back as `cursor` until it is null. Region values are the source's own spelling, for example England.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Pages through the competitions of one sport that have premium odds, optionally narrowed to a region.\n\n**Note:** Page with `meta.nextCursor`: pass it back as `cursor` until it is null. Region values are the source's own spelling, for example England.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -36903,7 +36903,7 @@
           "premium"
         ],
         "summary": "Premium competition",
-        "description": "Returns a single competition with premium odds.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Returns a single competition with premium odds.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -37097,7 +37097,7 @@
           "premium"
         ],
         "summary": "Premium events",
-        "description": "Pages through premium odds events, markets left out, in ascending id order. With no `phase` you get events that have not started and those in play. One that is pre-match, never went in play and is over 3 hours past its scheduled start stops being served, most likely because it was postponed: it vanishes from the lists, its own endpoints respond 404, its channel responds unknown_premium_event, and no frame or row tells you.\n\n**Note:** `from` and `to` act on the start time; the window between them is capped at 14 days and a wider one answers 400, and with neither there is no time bound. `fixture` finds the events that the odds references of one of our fixtures point to. `updatedSince` picks up only what changed, and an event's markets come from /v2/premium-odds/events/{id}/markets. Events that began before your plan's history window do not appear on the page (`phase=ended` still reaches them); `meta.historyFrom` marks where your window begins, and this list never turns into a 403 for that. For an event that has not started, `coverage` tells how much of its market list we hold: `main` is the principal lines only, `full` the complete list; it is null in play, once over, or while unknown, and it is not a statement about price freshness. `q` searches by name and wants 2 to 100 characters, otherwise 400 bad_request.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Pages through premium odds events, markets left out, in ascending id order. With no `phase` you get events that have not started and those in play. One that is pre-match, never went in play and is over 3 hours past its scheduled start stops being served, most likely because it was postponed: it vanishes from the lists, its own endpoints respond 404, its channel responds unknown_premium_event, and no frame or row tells you.\n\n**Note:** `from` and `to` act on the start time; the window between them is capped at 14 days and a wider one answers 400, and with neither there is no time bound. `fixture` finds the events that the odds references of one of our fixtures point to. `updatedSince` picks up only what changed, and an event's markets come from /v2/premium-odds/events/{id}/markets. Events that began before your plan's history window do not appear on the page (`phase=ended` still reaches them); `meta.historyFrom` marks where your window begins, and this list never turns into a 403 for that. For an event that has not started, `coverage` tells how much of its market list we hold: `main` is the principal lines only, `full` the complete list; it is null in play, once over, or while unknown, and it is not a statement about price freshness. `q` searches by name and wants 2 to 100 characters, otherwise 400 bad_request.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -37412,7 +37412,7 @@
           "premium"
         ],
         "summary": "Live premium events",
-        "description": "Every event in play right now with its headline markets: the same state the premiumOdds:live WebSocket channel keeps up to date for you. The answer is not paged: it holds every in-play event, and `sport` narrows it.\n\n**Note:** A good first read before you subscribe to a premiumOdds channel. Headline markets (since 2026-12-21) are an event's main in-play markets, three at most: the first ones that the source lists as open, in its ordering (usually the result or moneyline and the principal lines); a deep, collapsed market, or one that is closed or not served, is never picked. They are kept current on premiumOdds:live; the full list of an event is on its markets endpoint.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Every event in play right now with its headline markets: the same state the premiumOdds:live WebSocket channel keeps up to date for you. The answer is not paged: it holds every in-play event, and `sport` narrows it.\n\n**Note:** A good first read before you subscribe to a premiumOdds channel. Headline markets (since 2026-12-21) are an event's main in-play markets, three at most: the first ones that the source lists as open, in its ordering (usually the result or moneyline and the principal lines); a deep, collapsed market, or one that is closed or not served, is never picked. They are kept current on premiumOdds:live; the full list of an event is on its markets endpoint.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -37614,7 +37614,7 @@
           "premium"
         ],
         "summary": "Premium event",
-        "description": "Returns one premium odds event, without markets.\n\n**Note:** Score and clock come from the odds source and sit next to its prices; they are separate from our own live score (GET /v2/fixtures/{id}). They can disagree for a few seconds, and where the source scores a sport its own way (points, who serves) the shape differs.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Returns one premium odds event, without markets.\n\n**Note:** Score and clock come from the odds source and sit next to its prices; they are separate from our own live score (GET /v2/fixtures/{id}). They can disagree for a few seconds, and where the source scores a sport its own way (points, who serves) the shape differs.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -37808,7 +37808,7 @@
           "premium"
         ],
         "summary": "Event markets",
-        "description": "Returns an event with every market we hold for it. Both phases are included unless you filter.\n\n**Note:** Narrow the list with `phase`, `group` (the tab a market is listed under) or `type` (a market type id from /v2/premium-odds/market-types). Each selection carries its price as `price.decimal` and `price.fractional`, null once it is withdrawn. When a line moves, the selection keeps its id and `line` changes (the Standard odds instead create a new key). A suspension shows as a selection's or a market's `status`, whichever the source flags. `group`, `statusText` and column headings are the source's free text rather than a closed list, so read the groups from the markets you receive. When a market has `columns` (Over, Under), its selections sit under their column. `line` keeps the written form (+5.5, or -1.0,-1.5 for a split line); `lineValue` is the numeric form and is null for a split line. An event's `phase` is prematch, inplay, ended or removed, while a market's is prematch or inplay only. If a clock has `running` false, show its minutes and seconds as given, and extrapolate from `referenceAt` only while it runs.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Returns an event with every market we hold for it. Both phases are included unless you filter.\n\n**Note:** Narrow the list with `phase`, `group` (the tab a market is listed under) or `type` (a market type id from /v2/premium-odds/market-types). Each selection carries its price as `price.decimal` and `price.fractional`, null once it is withdrawn. When a line moves, the selection keeps its id and `line` changes (the Standard odds instead create a new key). A suspension shows as a selection's or a market's `status`, whichever the source flags. `group`, `statusText` and column headings are the source's free text rather than a closed list, so read the groups from the markets you receive. When a market has `columns` (Over, Under), its selections sit under their column. `line` keeps the written form (+5.5, or -1.0,-1.5 for a split line); `lineValue` is the numeric form and is null for a split line. An event's `phase` is prematch, inplay, ended or removed, while a market's is prematch or inplay only. If a clock has `running` false, show its minutes and seconds as given, and extrapolate from `referenceAt` only while it runs.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -38036,7 +38036,7 @@
           "premium"
         ],
         "summary": "Event market",
-        "description": "Returns a single market of one premium odds event with all of its selections, each carrying its current price, line and status. A market id that belongs to another event answers 404 not_found.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Returns a single market of one premium odds event with all of its selections, each carrying its current price, line and status. A market id that belongs to another event answers 404 not_found.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -38240,7 +38240,7 @@
           "premium"
         ],
         "summary": "Price history",
-        "description": "Returns every price change we recorded for an event, in order, page by page. Nothing is resampled or derived.\n\n**Note:** Each row names the market and selection, the new price and line, and the selection and market states at that moment. Narrow it with `market`, `selection` or `since`. Changes older than `meta.archivedBefore` come out of our archive: the same points in the same order with the same cursors, possibly a little slower (since 2026-12-20).\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Returns every price change we recorded for an event, in order, page by page. Nothing is resampled or derived.\n\n**Note:** Each row names the market and selection, the new price and line, and the selection and market states at that moment. Narrow it with `market`, `selection` or `since`. Changes older than `meta.archivedBefore` come out of our archive: the same points in the same order with the same cursors, possibly a little slower (since 2026-12-20).\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -38516,7 +38516,7 @@
           "premium"
         ],
         "summary": "Event result",
-        "description": "Returns the last state of an event that has left play: its closing status text and score, plus settlements where the source publishes them.\n\n**Note:** We never settle a selection ourselves from the score; `settlements` is null when the source gives nothing we can read.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Returns the last state of an event that has left play: its closing status text and score, plus settlements where the source publishes them.\n\n**Note:** We never settle a selection ourselves from the score; `settlements` is null when the source gives nothing we can read.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -38710,7 +38710,7 @@
           "premium"
         ],
         "summary": "Fixture premium markets",
-        "description": "Starts from one of our fixtures and returns its premium odds: the single linked event with its markets, or, if several events are linked, the list of them and all their markets. The answer takes one of two forms, `{ event, markets }` for a single linked event and `{ events, markets }` for several; check which key is present. `markets` gathers the markets of every linked event. Boxing and MMA fixtures are linked through fighter names (see the 2026-12-21 changelog entry).\n\n**Note:** The link is made from exact references in the odds data, never by comparing names, so a fixture can have no event: that answers 404 no_premium_event.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Starts from one of our fixtures and returns its premium odds: the single linked event with its markets, or, if several events are linked, the list of them and all their markets. The answer takes one of two forms, `{ event, markets }` for a single linked event and `{ events, markets }` for several; check which key is present. `markets` gathers the markets of every linked event. Boxing and MMA fixtures are linked through fighter names (see the 2026-12-21 changelog entry).\n\n**Note:** The link is made from exact references in the odds data, never by comparing names, so a fixture can have no event: that answers 404 no_premium_event.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -38904,7 +38904,7 @@
           "premium"
         ],
         "summary": "Market types",
-        "description": "Lists the market types of one sport. A type keeps the same id in every event.\n\n**Note:** Use these ids as `type` on /v2/premium-odds/events/{id}/markets.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Lists the market types of one sport. A type keeps the same id in every event.\n\n**Note:** Use these ids as `type` on /v2/premium-odds/events/{id}/markets.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -39102,7 +39102,7 @@
           "premium"
         ],
         "summary": "Premium results",
-        "description": "Pages through the results of events that ended on a given UTC day.\n\n**Note:** Each row points at its event by `eventId` alone; names and teams are on /v2/premium-odds/events/{id}.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Pages through the results of events that ended on a given UTC day.\n\n**Note:** Each row points at its event by `eventId` alone; names and teams are on /v2/premium-odds/events/{id}.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -39349,7 +39349,7 @@
           "premium"
         ],
         "summary": "Premium outrights",
-        "description": "Pages through outrights (winner-style markets) as rows without their markets.\n\n**Note:** Fetch a row's markets from /v2/premium-odds/outrights/{id}. Outrights are still being added, so the list can be short or empty for now.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Pages through outrights (winner-style markets) as rows without their markets.\n\n**Note:** Fetch a row's markets from /v2/premium-odds/outrights/{id}. Outrights are still being added, so the list can be short or empty for now.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -39599,7 +39599,7 @@
           "premium"
         ],
         "summary": "Premium outright",
-        "description": "Returns one outright with its markets.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Returns one outright with its markets.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -39793,7 +39793,7 @@
           "premium"
         ],
         "summary": "Racing meetings",
-        "description": "Lists the racing meetings held on one UTC day for horse racing, greyhound racing or trotting, each meeting together with its races.\n\n**Note:** Racing is still being added, so the list can be short or empty for now.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Lists the racing meetings held on one UTC day for horse racing, greyhound racing or trotting, each meeting together with its races.\n\n**Note:** Racing is still being added, so the list can be short or empty for now.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -40019,7 +40019,7 @@
           "premium"
         ],
         "summary": "Racing meeting",
-        "description": "Returns one racing meeting with its races.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Returns one racing meeting with its races.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -40213,7 +40213,7 @@
           "premium"
         ],
         "summary": "Next races",
-        "description": "Returns the races that start next.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Returns the races that start next.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -40430,7 +40430,7 @@
           "premium"
         ],
         "summary": "Race card",
-        "description": "Returns a race card: runners, the markets listed for it (Win / Each Way, Place, Forecast and others) and its status.\n\n**Note:** Runner prices are in the markets, not on the runner objects.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Returns a race card: runners, the markets listed for it (Win / Each Way, Place, Forecast and others) and its status.\n\n**Note:** Runner prices are in the markets, not on the runner objects.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -40624,7 +40624,7 @@
           "premium"
         ],
         "summary": "Race result",
-        "description": "Returns the placings of a race and the dividends published for it.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Returns the placings of a race and the dividends published for it.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -40818,7 +40818,7 @@
           "premium"
         ],
         "summary": "Race results",
-        "description": "Pages through the race results of one UTC day.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Pages through the race results of one UTC day.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
@@ -41068,7 +41068,7 @@
           "premium"
         ],
         "summary": "Ante-post races",
-        "description": "Pages through ante-post races, listed as outright rows without their markets.\n\n**Plans:** Requires Business or Enterprise (premium odds are included on those plans for the introductory period). Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
+        "description": "Pages through ante-post races, listed as outright rows without their markets.\n\n**Plans:** Requires Business or Enterprise. Premium odds are in beta and cost nothing extra on either plan for now; after the beta, Business keeps them with the $299-a-month add-on and Enterprise keeps them in the plan. Any other key, and every widget or MCP key, receives 403 entitlement_required, which is not counted against the quota.",
         "x-plans": [
           "business",
           "enterprise"
