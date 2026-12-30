@@ -3,7 +3,7 @@
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "info": {
     "title": "DataSportsAPI",
-    "version": "2026-12-27",
+    "version": "2026-12-31",
     "summary": "Real-time sports data over REST for 26 sports — scores, schedules, lineups, match statistics, tables, and team, player and league profiles.",
     "description": "One consistent data model for 26 sports: fixtures and live scores, lineups and statistics, standings, plus teams, players and leagues, delivered in real time over REST, WebSocket and webhooks, with an MCP server your AI assistant connects to.\n\nSuccessful responses use a `{ data, meta? }` envelope; failures return `{ error: { code, message } }` under a matching HTTP status. All ids are DataSportsAPI ids. Each component schema documents its fields, units and enum values, as does the data model (https://datasportsapi.com/markdown/reference.md). The WebSocket stream, webhooks and widgets are documented at https://datasportsapi.com/docs/.\n\nAvailability: live. Free is a 3-day trial with 100 requests in total and no card. When it ends, or once those requests are used up, your keys pause until you choose a paid plan; from then on they run again, with nothing to change in your code. Paused keys answer 402 free_trial_ended.",
     "contact": {
@@ -1400,7 +1400,7 @@
                     },
                     "meta": {
                       "type": "object",
-                      "description": "date, page, count, hasNextPage and whichever filter you sent (sport, league, category, country). With country also categoryIds (which categories were read) and complete. With sport alone or no filter also leagueCount (how many leagues the page has), nextCursor (null at the end) and complete, which is false while some leagues cannot be read; repeat the call a little later. truncated and hint appear when no further page is served although the list may continue",
+                      "description": "date, page, count, hasNextPage and whichever filter you sent (sport, league, category, country). With country also categoryIds (which categories were read) and complete. With sport alone or no filter also leagueCount (how many leagues the page has), nextCursor (null at the end) and complete, which is false while some leagues cannot be read; repeat the call a little later. historyFrom, if your plan’s history begins during the local day you asked for and fixtures ahead of it are missing. truncated and hint appear when no further page is served although the list may continue",
                       "properties": {
                         "date": {
                           "type": "string"
@@ -1462,6 +1462,9 @@
                           "type": "string"
                         },
                         "utcTo": {
+                          "type": "string"
+                        },
+                        "historyFrom": {
                           "type": "string"
                         },
                         "truncated": {
@@ -1528,7 +1531,7 @@
             }
           },
           "403": {
-            "description": "- history_not_in_plan — the day lies before your plan’s history\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "description": "- history_not_in_plan — the whole day lies before your plan’s history; with tz the local day is meant\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1788,7 +1791,7 @@
             }
           },
           "403": {
-            "description": "- history_not_in_plan — the day lies before your plan’s history\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "description": "- history_not_in_plan — the whole day lies before your plan’s history; with tz the local day is meant\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2033,7 +2036,7 @@
                     },
                     "meta": {
                       "type": "object",
-                      "description": "date, page, count, hasNextPage and whichever filter you sent (sport, league, category, country). With country also categoryIds (which categories were read) and complete. With sport alone or no filter also leagueCount, nextCursor (null at the end) and complete. truncated and hint appear when no further page is served although the list may continue",
+                      "description": "date, page, count, hasNextPage and whichever filter you sent (sport, league, category, country). With country also categoryIds (which categories were read) and complete. With sport alone or no filter also leagueCount, nextCursor (null at the end) and complete. historyFrom, if fixtures of a local day are missing because they lie before your plan’s history. truncated and hint appear when no further page is served although the list may continue",
                       "properties": {
                         "date": {
                           "type": "string"
@@ -2095,6 +2098,9 @@
                           "type": "string"
                         },
                         "utcTo": {
+                          "type": "string"
+                        },
+                        "historyFrom": {
                           "type": "string"
                         },
                         "truncated": {
@@ -2161,7 +2167,7 @@
             }
           },
           "403": {
-            "description": "- history_not_in_plan — the day lies before your plan’s history\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "description": "- history_not_in_plan — the whole day lies before your plan’s history; with tz the local day is meant\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2345,7 +2351,7 @@
                     },
                     "meta": {
                       "type": "object",
-                      "description": "country, sport (null if you did not filter), count",
+                      "description": "country, sport (null if you did not filter), count, historyFrom (only if matches before your plan’s history were dropped)",
                       "properties": {
                         "country": {
                           "type": "string"
@@ -2362,6 +2368,9 @@
                         },
                         "count": {
                           "type": "integer"
+                        },
+                        "historyFrom": {
+                          "type": "string"
                         },
                         "media": {
                           "anyOf": [
@@ -2897,7 +2906,7 @@
                     },
                     "meta": {
                       "type": "object",
-                      "description": "sport, date, count",
+                      "description": "sport, date, count; if you sent tz also tz, utcFrom, utcTo, and historyFrom once bouts before your plan’s history were dropped",
                       "properties": {
                         "sport": {
                           "type": "string"
@@ -2915,6 +2924,9 @@
                           "type": "string"
                         },
                         "utcTo": {
+                          "type": "string"
+                        },
+                        "historyFrom": {
                           "type": "string"
                         },
                         "media": {
@@ -2975,7 +2987,7 @@
             }
           },
           "403": {
-            "description": "- history_not_in_plan — the day lies before your plan’s history\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "description": "- history_not_in_plan — the whole day lies before your plan’s history; with tz the local day is meant\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5126,6 +5138,231 @@
         ]
       }
     },
+    "/v2/fixtures/{id}/fantasy-points": {
+      "get": {
+        "operationId": "fixtures.fantasyPoints",
+        "tags": [
+          "fixtures"
+        ],
+        "summary": "Fixture fantasy points",
+        "description": "Turns a finished match into fantasy points: you send the weights, and every player comes back with a total, the best one first. In basketball, football, ice hockey and American football.\n\n**Plans:** Requires Pro, Business or Enterprise; a Free or Starter key receives 403 endpoint_not_in_plan.",
+        "x-plans": [
+          "pro",
+          "business",
+          "enterprise"
+        ],
+        "externalDocs": {
+          "description": "Docs page",
+          "url": "https://datasportsapi.com/docs/fixtures/fantasy-points/"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "fixture id issued by DataSportsAPI, a positive integer",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scoring",
+            "in": "query",
+            "required": true,
+            "description": "Your rules, written figure:weight and joined by commas, for example points:1,rebounds:1.2,assists:1.5,turnovers:-1. At most 30 figures and 2,000 characters; a weight is between -100 and 100 and has 3 decimals at most. The figures are keys of LineupPlayer.statistics, as on /v2/fixtures/{id}/lineups; [the list per sport](/docs/reference/statistics/#computed-figures) has them all. A name that the sport does not have, or that makes no sense as a sum (percentages, ratings, averages, longest), scores nothing and comes back in meta.unknown. If no other is left, you get 400.",
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 2000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimit-Limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimit-Remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FantasyPlayer"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "description": "count (number of players), unknown (names from scoring that scored nothing)",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "unknown": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "media": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Null on plans with images. On the Free trial, whose answers carry every image URL (logos, photos, flags, thumbnails) as null, a note saying where images are available."
+                        },
+                        "ignoredParams": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "- bad_request — scoring is missing or malformed, names a figure twice, goes over 30 figures or 2,000 characters, has a weight outside -100 to 100 or with more than 3 decimals, or contains nothing this sport can add up\n\nBad request (`bad_request`): the message lists the values the parameter accepts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, unknown or revoked API key (`unauthorized`). Not counted against the quota.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The account's free trial is over (`free_trial_ended`; `error.upgradeUrl` is the pricing page). Free gives each new account 3 days from sign-up with 100 requests in total for the whole trial; after the 3 days, all of the account's keys are refused on every route until a paid plan begins, and the key it already has is accepted again from then on.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "- endpoint_not_in_plan — on Free and Starter; the refusal is not counted\n- history_not_in_plan — the match started before the first day your plan can read\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "- not_supported — the match belongs to a sport other than the four\n- not_found — no fixture of ours has this id, or the source deleted the fixture\n\nNot found (`not_found`: an id we never issued, or a fixture the source removed, under which every endpoint answers this; the message says which), valid ids with no source data behind them (`no_data`, e.g. tracking of a fixture the source does not follow), or the player-statistics explorer asked for a league that is not football (`not_supported`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Per-minute rate exceeded (`rate_limited`, not counted against the quota) or the period's quota spent (`quota_exceeded`); wait the `Retry-After` seconds. `error.upgradeUrl` is the pricing page.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/Retry-After"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Our fault (`internal_error`); not counted against the quota. Your code may repeat the call with backoff; the SDKs leave a 500 to you and do not retry it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream data temporarily unavailable (`upstream_unavailable`); try again once the `Retry-After` seconds have passed. Not counted against the quota.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/Retry-After"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl -H \"Authorization: Bearer sk_live_…\" \\\n    \"https://api.datasportsapi.com/v2/fixtures/{id}/fantasy-points?scoring=…\""
+          },
+          {
+            "lang": "TypeScript",
+            "label": "TypeScript",
+            "source": "const { data, meta } = await client.fixtures.fantasyPoints(id, { scoring });"
+          },
+          {
+            "lang": "Python",
+            "label": "Python",
+            "source": "res = client.fixtures.fantasy_points(id, scoring=scoring)"
+          },
+          {
+            "lang": "Go",
+            "label": "Go",
+            "source": "res, err := client.Fixtures.FantasyPoints(ctx, id, &datasportsapi.FixturesFantasyPointsParams{Scoring: scoring})"
+          },
+          {
+            "lang": "Shell",
+            "label": "CLI",
+            "source": "$ dsa fixtures fantasy-points <id> --scoring <scoring>"
+          }
+        ]
+      }
+    },
     "/v2/fixtures/{id}/momentum": {
       "get": {
         "operationId": "fixtures.momentum",
@@ -6462,7 +6699,7 @@
           "fixtures"
         ],
         "summary": "Team form, all competitions",
-        "description": "What each side did in its last matches before this one, whatever the competition. There are up to five per side, the oldest first, with the opponent, the score and the result.\n\n**Note:** scoreFor belongs to the side itself and scoreAgainst to its opponent; tennis counts sets. Without known matches a list is empty.\n\n**Plans:** Every plan, Free included.",
+        "description": "What each side did in its last matches before this one, whatever the competition. There are up to five per side, the oldest first, with the opponent, the score and the result.\n\n**Note:** scoreFor belongs to the side itself and scoreAgainst to its opponent; tennis counts sets. Without known matches a list is empty. The lists are part of the fixture: if your plan can read it, you get them complete, including matches from before its history.\n\n**Plans:** Every plan, Free included.",
         "x-plans": [
           "free",
           "starter",
@@ -7091,7 +7328,7 @@
           "fixtures"
         ],
         "summary": "Player heatmap",
-        "description": "The areas of the pitch a football player covered in the match, given as points. If he did not play, if nobody recorded a heatmap, or if the sport is another one, points is empty.\n\n**Note:** Coordinates run from 0 to 100. x follows the way his team attacks, so 100 is the goal he plays towards.\n\n**Plans:** Requires Pro, Business or Enterprise; a Free or Starter key receives 403 endpoint_not_in_plan.",
+        "description": "The areas of the pitch a football player covered in the match, given as points. Without playing time, without a recorded heatmap, or in another sport, points is empty.\n\n**Note:** Coordinates run from 0 to 100. x follows the attack of the player’s team, so 100 is the goal to score in.\n\n**Plans:** Requires Pro, Business or Enterprise; a Free or Starter key receives 403 endpoint_not_in_plan.",
         "x-plans": [
           "pro",
           "business",
@@ -7837,7 +8074,7 @@
             }
           },
           "404": {
-            "description": "- no_data — we know of no such match\n- not_found — no fixture of ours has this id, or the source deleted the fixture\n\nNot found (`not_found`: an id we never issued, or a fixture the source removed, under which every endpoint answers this; the message says which), valid ids with no source data behind them (`no_data`, e.g. tracking of a fixture the source does not follow), or the player-statistics explorer asked for a league that is not football (`not_supported`).",
+            "description": "- no_data — we know of no such match, or it was played before your plan’s history; in that case error.historyFrom is the first day open to you\n- not_found — no fixture of ours has this id, or the source deleted the fixture\n\nNot found (`not_found`: an id we never issued, or a fixture the source removed, under which every endpoint answers this; the message says which), valid ids with no source data behind them (`no_data`, e.g. tracking of a fixture the source does not follow), or the player-statistics explorer asked for a league that is not football (`not_supported`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -15955,7 +16192,7 @@
             }
           },
           "404": {
-            "description": "- no_data — there is no suitable match at present\n- not_found — no team of ours has this id\n\nNot found (`not_found`: an id we never issued, or a fixture the source removed, under which every endpoint answers this; the message says which), valid ids with no source data behind them (`no_data`, e.g. tracking of a fixture the source does not follow), or the player-statistics explorer asked for a league that is not football (`not_supported`).",
+            "description": "- no_data — there is no suitable match at present, or it was played before your plan’s history; in that case error.historyFrom is the first day open to you\n- not_found — no team of ours has this id\n\nNot found (`not_found`: an id we never issued, or a fixture the source removed, under which every endpoint answers this; the message says which), valid ids with no source data behind them (`no_data`, e.g. tracking of a fixture the source does not follow), or the player-statistics explorer asked for a league that is not football (`not_supported`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -18352,6 +18589,284 @@
             "lang": "Shell",
             "label": "CLI",
             "source": "$ dsa players statistics <id> --league <league> --season <season>"
+          }
+        ]
+      }
+    },
+    "/v2/players/{id}/hit-rate": {
+      "get": {
+        "operationId": "players.hitRate",
+        "tags": [
+          "players"
+        ],
+        "summary": "Player hit rate",
+        "description": "How a player’s latest matches compare with a line you choose: how many were over it, under it or level with it, the average and the median, and every match behind the count. In basketball, football, ice hockey and American football.\n\n**Plans:** Requires Business or Enterprise; a Free, Starter or Pro key receives 403 endpoint_not_in_plan.",
+        "x-plans": [
+          "business",
+          "enterprise"
+        ],
+        "externalDocs": {
+          "description": "Docs page",
+          "url": "https://datasportsapi.com/docs/players/hit-rate/"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "DataSportsAPI player id, a positive integer",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "stat",
+            "in": "query",
+            "required": true,
+            "description": "the figure to compare, a key of LineupPlayer.statistics as on /v2/fixtures/{id}/lineups: points, rebounds, assists, threePointersMade, shotsOnGoal, tackles, saves and so on; [the list per sport](/docs/reference/statistics/#computed-figures) has them all. A figure of another sport gives 400, with the valid names in the message. So does one that the source only reports above zero, such as keyPass",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9]{0,59}$"
+            }
+          },
+          {
+            "name": "line",
+            "in": "query",
+            "required": true,
+            "description": "the number to compare with, such as 24.5 or 20, with 2 decimals at most. It may be negative, for plusMinus. If the line is whole, a match that ends exactly on it is a push",
+            "schema": {
+              "type": "number",
+              "minimum": -99999.99,
+              "maximum": 99999.99
+            }
+          },
+          {
+            "name": "last",
+            "in": "query",
+            "required": false,
+            "description": "how many matches to look at, the latest first, out of those that have the figure: 1 to 50, 10 if left out. games says how many were found",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            }
+          },
+          {
+            "name": "side",
+            "in": "query",
+            "required": false,
+            "description": "home or away for one side only; all is the default",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "home",
+                "away"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "league",
+            "in": "query",
+            "required": false,
+            "description": "league id, to stay within one competition. Left out, everything counts, cups and preseason too",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimit-Limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimit-Remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PlayerHitRate"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "description": "last, side, league (null for all), historyFrom (only if matches before your plan’s history were dropped)",
+                      "properties": {
+                        "last": {
+                          "type": "integer"
+                        },
+                        "side": {
+                          "type": "string"
+                        },
+                        "league": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "historyFrom": {
+                          "type": "string"
+                        },
+                        "media": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Null on plans with images. On the Free trial, whose answers carry every image URL (logos, photos, flags, thumbnails) as null, a note saying where images are available."
+                        },
+                        "ignoredParams": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "- bad_request — stat or line is missing or malformed, last is outside 1–50, side is unknown, or stat is no figure of this sport (the message lists them) or one that is only reported above zero\n\nBad request (`bad_request`): the message lists the values the parameter accepts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, unknown or revoked API key (`unauthorized`). Not counted against the quota.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The account's free trial is over (`free_trial_ended`; `error.upgradeUrl` is the pricing page). Free gives each new account 3 days from sign-up with 100 requests in total for the whole trial; after the 3 days, all of the account's keys are refused on every route until a paid plan begins, and the key it already has is accepted again from then on.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "- endpoint_not_in_plan — on Free, Starter and Pro; the refusal is not counted\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "- not_supported — the player belongs to a sport other than the four\n- not_found — no player of ours has this id\n\nNot found (`not_found`: an id we never issued, or a fixture the source removed, under which every endpoint answers this; the message says which), valid ids with no source data behind them (`no_data`, e.g. tracking of a fixture the source does not follow), or the player-statistics explorer asked for a league that is not football (`not_supported`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Per-minute rate exceeded (`rate_limited`, not counted against the quota) or the period's quota spent (`quota_exceeded`); wait the `Retry-After` seconds. `error.upgradeUrl` is the pricing page.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/Retry-After"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Our fault (`internal_error`); not counted against the quota. Your code may repeat the call with backoff; the SDKs leave a 500 to you and do not retry it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream data temporarily unavailable (`upstream_unavailable`); try again once the `Retry-After` seconds have passed. Not counted against the quota.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/Retry-After"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl -H \"Authorization: Bearer sk_live_…\" \\\n    \"https://api.datasportsapi.com/v2/players/{id}/hit-rate?stat=…&line=…\""
+          },
+          {
+            "lang": "TypeScript",
+            "label": "TypeScript",
+            "source": "const { data, meta } = await client.players.hitRate(id, { stat, line });"
+          },
+          {
+            "lang": "Python",
+            "label": "Python",
+            "source": "res = client.players.hit_rate(id, stat=stat, line=line)"
+          },
+          {
+            "lang": "Go",
+            "label": "Go",
+            "source": "res, err := client.Players.HitRate(ctx, id, &datasportsapi.PlayersHitRateParams{Stat: stat, Line: line})"
+          },
+          {
+            "lang": "Shell",
+            "label": "CLI",
+            "source": "$ dsa players hit-rate <id> --stat <stat> --line <line>"
           }
         ]
       }
@@ -24203,6 +24718,285 @@
         ]
       }
     },
+    "/v2/leagues/{id}/fantasy-points": {
+      "get": {
+        "operationId": "leagues.fantasyPoints",
+        "tags": [
+          "leagues"
+        ],
+        "summary": "League fantasy points",
+        "description": "A fantasy table for a whole season: all finished matches added up for each player under the weights you send, the highest total on top. In basketball, football, ice hockey and American football.\n\n**Plans:** Requires Pro, Business or Enterprise; a Free or Starter key receives 403 endpoint_not_in_plan.",
+        "x-plans": [
+          "pro",
+          "business",
+          "enterprise"
+        ],
+        "externalDocs": {
+          "description": "Docs page",
+          "url": "https://datasportsapi.com/docs/leagues/fantasy-points/"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "league id issued by DataSportsAPI, a positive integer",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "season",
+            "in": "query",
+            "required": true,
+            "description": "season id, as listed by /v2/leagues/{id}/seasons",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "scoring",
+            "in": "query",
+            "required": true,
+            "description": "Your rules, written figure:weight and joined by commas, for example points:1,rebounds:1.2,assists:1.5,turnovers:-1. At most 30 figures and 2,000 characters; a weight is between -100 and 100 and has 3 decimals at most. The figures are keys of LineupPlayer.statistics, as on /v2/fixtures/{id}/lineups; [the list per sport](/docs/reference/statistics/#computed-figures) has them all. A name that the sport does not have, or that makes no sense as a sum (percentages, ratings, averages, longest), scores nothing and comes back in meta.unknown. If no other is left, you get 400.",
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 2000
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "how many players to return, from the top: 1 to 500, 100 if left out",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/RateLimit-Limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/RateLimit-Remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FantasyPlayer"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "description": "season, limit, count (players on the list), players (everyone in the season’s sums), matches (finished matches added up), matchesWithoutData (finished matches that have no player lines and are therefore in no sum; null if that is true of the whole season), updatedAt (when the sums were made, ISO-8601 in UTC, or null), unknown (names from scoring that scored nothing)",
+                      "properties": {
+                        "season": {
+                          "type": "integer"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "players": {
+                          "type": "integer"
+                        },
+                        "matches": {
+                          "type": "integer"
+                        },
+                        "matchesWithoutData": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "updatedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unknown": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "media": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Null on plans with images. On the Free trial, whose answers carry every image URL (logos, photos, flags, thumbnails) as null, a note saying where images are available."
+                        },
+                        "ignoredParams": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "- bad_request — season or scoring is missing or invalid, limit is outside 1–500, or scoring contains nothing this sport can add up\n\nBad request (`bad_request`): the message lists the values the parameter accepts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, unknown or revoked API key (`unauthorized`). Not counted against the quota.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The account's free trial is over (`free_trial_ended`; `error.upgradeUrl` is the pricing page). Free gives each new account 3 days from sign-up with 100 requests in total for the whole trial; after the 3 days, all of the account's keys are refused on every route until a paid plan begins, and the key it already has is accepted again from then on.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "- endpoint_not_in_plan — on Free and Starter; the refusal is not counted\n- history_not_in_plan — the season was over before your plan’s history begins\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "- not_supported — the league belongs to a sport other than the four\n- not_found — the league does not exist, or the season is not its own\n\nNot found (`not_found`: an id we never issued, or a fixture the source removed, under which every endpoint answers this; the message says which), valid ids with no source data behind them (`no_data`, e.g. tracking of a fixture the source does not follow), or the player-statistics explorer asked for a league that is not football (`not_supported`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Per-minute rate exceeded (`rate_limited`, not counted against the quota) or the period's quota spent (`quota_exceeded`); wait the `Retry-After` seconds. `error.upgradeUrl` is the pricing page.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/Retry-After"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Our fault (`internal_error`); not counted against the quota. Your code may repeat the call with backoff; the SDKs leave a 500 to you and do not retry it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream data temporarily unavailable (`upstream_unavailable`); try again once the `Retry-After` seconds have passed. Not counted against the quota.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/Retry-After"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl -H \"Authorization: Bearer sk_live_…\" \\\n    \"https://api.datasportsapi.com/v2/leagues/{id}/fantasy-points?season=…&scoring=…\""
+          },
+          {
+            "lang": "TypeScript",
+            "label": "TypeScript",
+            "source": "const { data, meta } = await client.leagues.fantasyPoints(id, { season, scoring });"
+          },
+          {
+            "lang": "Python",
+            "label": "Python",
+            "source": "res = client.leagues.fantasy_points(id, season=season, scoring=scoring)"
+          },
+          {
+            "lang": "Go",
+            "label": "Go",
+            "source": "res, err := client.Leagues.FantasyPoints(ctx, id, &datasportsapi.LeaguesFantasyPointsParams{Season: season, Scoring: scoring})"
+          },
+          {
+            "lang": "Shell",
+            "label": "CLI",
+            "source": "$ dsa leagues fantasy-points <id> --season <season> --scoring <scoring>"
+          }
+        ]
+      }
+    },
     "/v2/leagues/{id}/top-performances": {
       "get": {
         "operationId": "leagues.topPerformances",
@@ -25828,7 +26622,7 @@
           "leagues"
         ],
         "summary": "Award team",
-        "description": "Who is in an award team, with club, position and average rating over the season.\n\n**Note:** It is built like a team of the week. As it covers a season, period and fixtureId are null.\n\n**Plans:** Every plan, Free included.",
+        "description": "Who is in an award team, with club, position and average rating over the season.\n\n**Note:** It is built like a team of the week. As it covers a season, period and fixtureId are null. Any plan can open it, however old the season is.\n\n**Plans:** Every plan, Free included.",
         "x-plans": [
           "free",
           "starter",
@@ -26339,7 +27133,7 @@
                     },
                     "meta": {
                       "type": "object",
-                      "description": "season, group, count",
+                      "description": "season, group, count, historyFrom (only if matches before your plan’s history were dropped)",
                       "properties": {
                         "season": {
                           "type": "integer"
@@ -26349,6 +27143,9 @@
                         },
                         "count": {
                           "type": "integer"
+                        },
+                        "historyFrom": {
+                          "type": "string"
                         },
                         "media": {
                           "anyOf": [
@@ -26587,7 +27384,7 @@
                     },
                     "meta": {
                       "type": "object",
-                      "description": "season, venue, page, count, hasNextPage; truncated and hint appear when no further page is served although the list may continue",
+                      "description": "season, venue, page, count, hasNextPage, historyFrom (only if matches before your plan’s history were dropped); truncated and hint appear when no further page is served although the list may continue",
                       "properties": {
                         "season": {
                           "type": "integer"
@@ -26603,6 +27400,9 @@
                         },
                         "hasNextPage": {
                           "type": "boolean"
+                        },
+                        "historyFrom": {
+                          "type": "string"
                         },
                         "truncated": {
                           "type": "boolean"
@@ -27046,7 +27846,7 @@
                     },
                     "meta": {
                       "type": "object",
-                      "description": "league, order, count",
+                      "description": "league, order, count, historyFrom (only if matches before your plan’s history were dropped)",
                       "properties": {
                         "league": {
                           "type": "integer"
@@ -27056,6 +27856,9 @@
                         },
                         "count": {
                           "type": "integer"
+                        },
+                        "historyFrom": {
+                          "type": "string"
                         },
                         "media": {
                           "anyOf": [
@@ -27267,7 +28070,7 @@
             "name": "category",
             "in": "query",
             "required": false,
-            "description": "a single board, by the name of its category (goals, for example). If the season lacks it, the list is empty; a name that no season uses is a 400",
+            "description": "a single board, by the name of its category (goalsScored, for example). If the season lacks it, the list is empty; a name that no season uses is a 400",
             "schema": {
               "type": "string",
               "pattern": "^[A-Za-z0-9]{1,60}$"
@@ -27685,7 +28488,8 @@
             "required": false,
             "description": "goalkeeper, defender, midfielder or forward; separate several with commas",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "pattern": "^(goalkeeper|defender|midfielder|forward)(,(goalkeeper|defender|midfielder|forward))*$"
             }
           },
           {
@@ -29138,10 +29942,13 @@
                     },
                     "meta": {
                       "type": "object",
-                      "description": "count",
+                      "description": "count, historyFrom (only if a match before your plan’s history was dropped)",
                       "properties": {
                         "count": {
                           "type": "integer"
+                        },
+                        "historyFrom": {
+                          "type": "string"
                         },
                         "media": {
                           "anyOf": [
@@ -29973,7 +30780,7 @@
           "discovery"
         ],
         "summary": "Ranking",
-        "description": "A complete ranking from the top down: each team, player, fighter or country with position and points, and what they were before.\n\n**Note:** Whoever is ranked is in team. Fields a ranking does not use are null.\n\n**Plans:** Every plan, Free included.",
+        "description": "A complete ranking from the top down: each team, player, fighter or country with position and points, and what they were before.\n\n**Note:** Whoever is ranked is in team. Fields a ranking does not use are null. The last fight of an MMA fighter is there on every plan, even from before its history.\n\n**Plans:** Every plan, Free included.",
         "x-plans": [
           "free",
           "starter",
@@ -30531,7 +31338,7 @@
                     },
                     "meta": {
                       "type": "object",
-                      "description": "category, month, count",
+                      "description": "category, month, count, historyFrom (only if tournaments that ended before your plan’s history were dropped)",
                       "properties": {
                         "category": {
                           "type": "integer"
@@ -30541,6 +31348,9 @@
                         },
                         "count": {
                           "type": "integer"
+                        },
+                        "historyFrom": {
+                          "type": "string"
                         },
                         "media": {
                           "anyOf": [
@@ -31295,7 +32105,7 @@
                     },
                     "meta": {
                       "type": "object",
-                      "description": "sport, month, count (days)",
+                      "description": "sport, month, count (days), historyFrom (only if days before your plan’s history were dropped)",
                       "properties": {
                         "sport": {
                           "type": "string"
@@ -31305,6 +32115,9 @@
                         },
                         "count": {
                           "type": "integer"
+                        },
+                        "historyFrom": {
+                          "type": "string"
                         },
                         "media": {
                           "anyOf": [
@@ -31534,7 +32347,7 @@
                     },
                     "meta": {
                       "type": "object",
-                      "description": "date, sport, count, complete; if you sent tz also tz, utcFrom, utcTo; truncated and hint appear when no further page is served although the list may continue",
+                      "description": "date, sport, count, complete; if you sent tz also tz, utcFrom, utcTo, and historyFrom once races before your plan’s history were dropped; truncated and hint appear when no further page is served although the list may continue",
                       "properties": {
                         "date": {
                           "type": "string"
@@ -31555,6 +32368,9 @@
                           "type": "string"
                         },
                         "utcTo": {
+                          "type": "string"
+                        },
+                        "historyFrom": {
                           "type": "string"
                         },
                         "truncated": {
@@ -31621,7 +32437,7 @@
             }
           },
           "403": {
-            "description": "- history_not_in_plan — the day lies before your plan’s history\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "description": "- history_not_in_plan — the whole day lies before your plan’s history; with tz the local day is meant\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -31824,7 +32640,7 @@
             }
           },
           "403": {
-            "description": "- history_not_in_plan — the race began before your plan’s history\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "description": "- history_not_in_plan — the race had ended before your plan’s history begins\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -32037,7 +32853,7 @@
             }
           },
           "403": {
-            "description": "- history_not_in_plan — the race began before your plan’s history\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "description": "- history_not_in_plan — the race had ended before your plan’s history begins\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -32270,7 +33086,7 @@
             }
           },
           "403": {
-            "description": "- history_not_in_plan — the race began before your plan’s history\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "description": "- history_not_in_plan — the race had ended before your plan’s history begins\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -32501,7 +33317,7 @@
             }
           },
           "403": {
-            "description": "- endpoint_not_in_plan — on Free and Starter\n- history_not_in_plan — the race began before your plan’s history\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "description": "- endpoint_not_in_plan — on Free and Starter\n- history_not_in_plan — the race had ended before your plan’s history begins\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -32705,7 +33521,7 @@
             }
           },
           "403": {
-            "description": "- endpoint_not_in_plan — on Free, Starter and Pro\n- history_not_in_plan — the race began before your plan’s history\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "description": "- endpoint_not_in_plan — on Free, Starter and Pro\n- history_not_in_plan — the race had ended before your plan’s history begins\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -34126,7 +34942,7 @@
           "races"
         ],
         "summary": "Series standings by race",
-        "description": "How a championship was built up: for every race so far the place, points and gap of each competitor, with the totals of the season.\n\n**Plans:** Every plan, Free included.",
+        "description": "How a championship was built up: for every race so far the place, points and gap of each competitor, with the totals of the season.\n\n**Note:** If your plan can read the season, it gets all of its races, those from before the history window included, because the standings are made of them.\n\n**Plans:** Every plan, Free included.",
         "x-plans": [
           "free",
           "starter",
@@ -34872,7 +35688,11 @@
                     },
                     "meta": {
                       "type": "object",
+                      "description": "historyFrom (only if moves before your plan’s history were dropped from latestTransfers)",
                       "properties": {
+                        "historyFrom": {
+                          "type": "string"
+                        },
                         "media": {
                           "anyOf": [
                             {
@@ -36934,7 +37754,7 @@
                     },
                     "meta": {
                       "type": "object",
-                      "description": "query, type (null if you sent none), page, count, hasNextPage; truncated and hint appear when no further page is served although the list may continue",
+                      "description": "query, type (null if you sent none), page, count, hasNextPage, historyFrom (only if matches or races before your plan’s history were dropped); truncated and hint appear when no further page is served although the list may continue",
                       "properties": {
                         "query": {
                           "type": "string"
@@ -36957,6 +37777,9 @@
                         },
                         "hasNextPage": {
                           "type": "boolean"
+                        },
+                        "historyFrom": {
+                          "type": "string"
                         },
                         "truncated": {
                           "type": "boolean"
@@ -38038,7 +38861,7 @@
                     },
                     "meta": {
                       "type": "object",
-                      "description": "count, date, sport",
+                      "description": "count, date, sport; if you sent tz also tz, utcFrom, utcTo, and historyFrom once matches before your plan’s history were dropped",
                       "properties": {
                         "count": {
                           "type": "integer"
@@ -38056,6 +38879,9 @@
                           "type": "string"
                         },
                         "utcTo": {
+                          "type": "string"
+                        },
+                        "historyFrom": {
                           "type": "string"
                         },
                         "media": {
@@ -38116,7 +38942,7 @@
             }
           },
           "403": {
-            "description": "- endpoint_not_in_plan — on Free, Starter and Pro\n- history_not_in_plan — the day lies before your plan’s history\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
+            "description": "- endpoint_not_in_plan — on Free, Starter and Pro\n- history_not_in_plan — the whole day lies before your plan’s history; with tz the local day is meant\n\nRefused, and not counted against the quota: your plan does not include this endpoint (`endpoint_not_in_plan`), the requested data lies before your plan's history window (`history_not_in_plan`; see `error.historyFrom`), or the caller's address is not the one on the account's IP allowlist (`ip_not_allowed`; the allowlist is part of every plan and holds one address or CIDR range). Keys of a person's extra accounts are refused with `account_suspended_multi_account`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -46250,7 +47076,7 @@
                 "type": "null"
               }
             ],
-            "description": "The player’s match statistics, using sport-specific camelCase keys from the same vocabulary as team statistics: whenever a key measures the same thing as a team StatItem, it shares that key (football minutesPlayed, passes, accuratePasses, shotsOnGoal, expectedGoals …; basketball points, fieldGoalsMade, fieldGoalsAttempted, secondsPlayed …; ice hockey goals, shotsOnGoal, penalties, plusMinus, savePercentage …). In American football `puntingYardsPerPunt` is a net average on a player (`puntingNetYards` divided by `punts`) but a gross one in the team statistics. On NBA games since 23 November 2026, a live box score adds `pointsFastBreak`, `pointsInPaint`, `pointsFromTurnovers` and `foulsDrawn` for the players it lists; other leagues lack them. In football matches the live tracker follows (MLS and the Champions League among them): `injuries` and `cornerKicks` (corners he took), plus a goalkeeper’s `shotsFaced` (the opposition’s attempts during his time in goal) and `cleanSheet` (1 or 0, judged on the minutes he played; it reads 0 until the match is over), from a live box score supplied by a different provider, for the players it lists. The football penalty keys (penaltyWon, penaltyConceded, penaltyMiss, penaltyFaced, penaltySave) are listed in the data dictionary. Every …Percentage key is a share from 0 to 100 — ice-hockey save percentages too (94.1 rather than 0.941). Baseball is the exception for on-base, slugging and fielding percentages (the opponents’ on-base and slugging and every …ToDate form included): they keep the batting form, 0.323, as the data dictionary notes at each key. Values are in seconds where the key name says so. Null if the player has no statistics."
+            "description": "The player’s match statistics, using sport-specific camelCase keys from the same vocabulary as team statistics: whenever a key measures the same thing as a team StatItem, it shares that key (football minutesPlayed, passes, accuratePasses, shotsOnGoal, expectedGoals …; basketball points, fieldGoalsMade, fieldGoalsAttempted, secondsPlayed …; ice hockey goals, shotsOnGoal, penalties, plusMinus, savePercentage …). In American football `puntingYardsPerPunt` is a net average on a player (`puntingNetYards` divided by `punts`) but a gross one in the team statistics. On NBA games since 23 November 2026, a live box score adds `pointsFastBreak`, `pointsInPaint`, `pointsFromTurnovers` and `foulsDrawn` for the players it lists; other leagues lack them. In football matches the live tracker follows (MLS and the Champions League among them): `injuries` and `cornerKicks` (corners taken), plus a goalkeeper’s `shotsFaced` (the opposition’s attempts during their time in goal) and `cleanSheet` (1 or 0, judged on the minutes played; it reads 0 until the match is over), from a live box score supplied by a different provider, for the players it lists. The football penalty keys (penaltyWon, penaltyConceded, penaltyMiss, penaltyFaced, penaltySave) are listed in the data dictionary. Every …Percentage key is a share from 0 to 100 — ice-hockey save percentages too (94.1 rather than 0.941). Baseball is the exception for on-base, slugging and fielding percentages (the opponents’ on-base and slugging and every …ToDate form included): they keep the batting form, 0.323, as the data dictionary notes at each key. Values are in seconds where the key name says so. Null if the player has no statistics."
           }
         },
         "required": [
@@ -48104,7 +48930,7 @@
       },
       "Shot": {
         "type": "object",
-        "description": "A single shot attempt (football, ice hockey, basketball field goals). Lists run chronologically, oldest first, with shoot-out kicks at the end in kick order. Basketball is the exception: the source gives no timing, so one team’s shots (team=home|away) arrive in whatever order the source lists them, and side, outcome and position are the only fields filled.",
+        "description": "A single shot attempt (football, ice hockey, basketball field goals). Lists run chronologically, oldest first, with shoot-out kicks at the end in kick order. Basketball is the exception, as the source gives no timing: shots arrive in whatever order it lists them. With team=home|away only side, outcome and position are filled. With player= period is filled too, and side says whether the player’s team was home or away; either is null if the source leaves it out.",
         "properties": {
           "side": {
             "anyOf": [
@@ -48280,7 +49106,7 @@
                 "type": "null"
               }
             ],
-            "description": "Period in which the shot came. In football the minute decides it (shoot-out kicks → penalties, 45+2 → period1, 92 → extra1); in ice hockey it is the source’s period (overtime1 for a shot in overtime); basketball has no timing, so it stays null."
+            "description": "Period in which the shot came. In football the minute decides it (shoot-out kicks → penalties, 45+2 → period1, 92 → extra1); in ice hockey it is the source’s period (overtime1 for a shot in overtime); basketball has it for one player’s shots only (player=): period1 to period4 for the quarters, overtime for any extra period, null if the source leaves it out; for a team’s shots (team=) it is null."
           },
           "position": {
             "anyOf": [
@@ -67602,7 +68428,7 @@
             "items": {
               "$ref": "#/components/schemas/OddsMarket"
             },
-            "description": "All markets the bookmaker offers on the fixture, in the bookmaker’s order. In basketball and ice hockey the list may grow during play by lines that we take from the live prices ahead of our next complete read; each stands behind the last regular market of its kind. Such a line may remain for a while after the match, suspended, or vanish during it. You will not meet these lines on GET /v2/odds or GET /v2/fixtures/{id}/odds/streaks. Empty when the bookmaker has no market, typically in a minor league, for a match far in the future, or for a finished match whose odds have been removed."
+            "description": "All markets the bookmaker offers on the fixture, in the bookmaker’s order. In football, basketball, ice hockey and volleyball the list may grow during play by lines that we take from the live prices ahead of our next complete read; each stands behind the last regular market of its kind. When the match ends, such a line is suspended and as a rule drops out of the list within seconds, though it may remain for a while; it may also vanish during play. You will not meet these lines on GET /v2/odds or GET /v2/fixtures/{id}/odds/streaks. Empty when the bookmaker has no market, typically in a minor league, for a match far in the future, or for a finished match whose odds have been removed."
           },
           "providerRefs": {
             "$ref": "#/components/schemas/OddsProviderRefs",
@@ -67624,7 +68450,7 @@
         "properties": {
           "key": {
             "type": "string",
-            "description": "Identifier of the market that stays stable within its fixture. It is built from `kind`, followed by `:period` unless the market covers the whole match, `:line` if there is a line, and `:live` for in-play markets (\"result\", \"result:half1\", \"totalGoals:2.5\", \"asianHandicap:-1.25\", \"winner:live\"). For `other` markets the label is added (\"other:corners-1x2\"), and further markets sharing a key get `#2`, `#3`. The `:live` suffix exists because, once play starts, the bookmaker shows the in-play market alongside the closed pre-match one. A line that moves gets a new key. The market of the old line may stay in the list (`suspended`, in basketball and ice hockey during play), and should the bookmaker go back to that line, its key is the one you know. So drop a market only if a frame lists its key in `removed`, and use the key to merge WebSocket `odds` frames."
+            "description": "Identifier of the market that stays stable within its fixture. It is built from `kind`, followed by `:period` unless the market covers the whole match, `:line` if there is a line, and `:live` for in-play markets (\"result\", \"result:half1\", \"totalGoals:2.5\", \"asianHandicap:-1.25\", \"winner:live\"). For `other` markets the label is added (\"other:corners-1x2\"), and further markets sharing a key get `#2`, `#3`. The `:live` suffix exists because, once play starts, the bookmaker shows the in-play market alongside the closed pre-match one. A line that moves gets a new key. The market of the old line may stay in the list (`suspended`, in football, basketball, ice hockey and volleyball during play), and should the bookmaker go back to that line, its key is the one you know. So drop a market only if a frame lists its key in `removed`, and use the key to merge WebSocket `odds` frames."
           },
           "kind": {
             "$ref": "#/components/schemas/OddsMarketKind",
@@ -67663,7 +68489,7 @@
           },
           "suspended": {
             "type": "boolean",
-            "description": "`true` while a goal, red card, VAR check or similar has paused the market; the prices shown cannot be bet on. How soon you learn of it depends on the sport. During play in basketball and ice hockey we pass a suspension on the moment it reaches us, for as long as the live prices are available, and a line the bookmaker has moved away from is suspended until it is offered again. Everywhere else a suspension comes with a delay, and a short one may never show; `false` by itself is therefore no promise that a bet would be accepted. During a match, a market from before it (`live` false) always reads `true` until its result is in, the time after the final whistle included, and also where the bookmaker has no in-play prices. If no result ever comes it stays that way, and so it does when a match is canceled or abandoned once it was in play. A stop in between (interrupted, suspended, to be continued on another day) does not reopen it either, with one exception: a market is open for the length of the stop if the bookmaker has set each of its prices afresh. A match postponed or canceled ahead of the start, or one that did not begin after all, leaves the market in the bookmaker’s own state. An in-play total whose `line` is already exceeded, such as over 2.5 at 3-0, reads `true` as well, provided the count is beyond doubt: goals in football and ice hockey, points in basketball and volleyball, and in cricket the runs of an innings, up to the next wicket and in the next over. If the count drops again, the bookmaker’s own state applies. The live markets of a basketball match are suspended while status.phase is awaitingResult."
+            "description": "`true` while a goal, red card, VAR check or similar has paused the market; the prices shown cannot be bet on. How soon you learn of it depends on the sport. During play in football, basketball, ice hockey, tennis, table tennis and volleyball we pass a suspension on the moment it reaches us, for as long as the live prices are available, and a line the bookmaker has moved away from is suspended until it is offered again. A few matches of these sports keep to our reads every 30 seconds. For them, and everywhere else, a suspension comes with a delay, and a short one may never show; `false` by itself is therefore no promise that a bet would be accepted. During a match, a market from before it (`live` false) always reads `true` until its result is in, the time after the final whistle included, and also where the bookmaker has no in-play prices. If no result ever comes it stays that way, and so it does when a match is canceled or abandoned once it was in play. A stop in between (interrupted, suspended, to be continued on another day) does not reopen it either, with one exception: a market is open for the length of the stop if the bookmaker has set each of its prices afresh. A match postponed or canceled ahead of the start, or one that did not begin after all, leaves the market in the bookmaker’s own state. An in-play total whose `line` is already exceeded, such as over 2.5 at 3-0, reads `true` as well, provided the count is beyond doubt: goals in football and ice hockey, points in basketball and volleyball, and in cricket the runs of an innings, up to the next wicket and in the next over. If the count drops again, the bookmaker’s own state applies. The live markets of a basketball match are suspended while status.phase is awaitingResult."
           },
           "choices": {
             "type": "array",
@@ -67747,7 +68573,7 @@
                 "type": "null"
               }
             ],
-            "description": "Opening price of the market, in fractional form. Null when the source's value cannot be trusted (its responses give two different opening prices for the market's choices and nothing settles which is right, or both have turned up) and when the source supplies none. A line we added from the live prices (see `Odds.markets`; basketball and ice hockey, in play) has none either, until a complete read of the odds contains it."
+            "description": "Opening price of the market, in fractional form. Null when the source's value cannot be trusted (its responses give two different opening prices for the market's choices and nothing settles which is right, or both have turned up) and when the source supplies none. A line we added from the live prices (see `Odds.markets`; in play only) has none either, until a complete read of the odds contains it."
           },
           "openingDecimal": {
             "anyOf": [
@@ -68355,7 +69181,7 @@
           },
           "final": {
             "type": "boolean",
-            "description": "True once the match has ended for good (finished, canceled, abandoned or postponed); no further ball frames will be added. A match that is only interrupted or suspended is expected back, so this stays false for it."
+            "description": "True once the match has ended for good (finished, canceled, abandoned or postponed); no further ball frames will be added. A match that is only interrupted or suspended is expected back, so this stays false for it. If a match that had ended goes on after all, it is false again."
           },
           "complete": {
             "type": "boolean",
@@ -69206,7 +70032,7 @@
                 "type": "null"
               }
             ],
-            "description": "Where the shot or event happened, 0–100, in a frame where home plays towards x = 100 and away towards x = 0 for the whole match (TrackingCoordinates court, rink or pitch). In ice hockey and basketball no attack direction comes from the source, so for each side and period, when that side’s shots sit in the wrong half (x < 50 for home, x > 50 for away), all its positions in that period are mirrored (x → 100 − x, y → 100 − y); when a side has no shots in a period, it borrows the direction from the other side and from the adjacent periods. In football and basketball the source counts y from the opposite side to the one its tracked events use, so we serve 100 − y: a spot then carries the same y here as in /tracking/events (and, for football, the ball track). Football spots are never mirrored; a touchline restart sits at y 0 or 100 and a corner kick at x 0 or 100. Null if no spot is given."
+            "description": "Where the shot or event happened, 0–100, in a frame where home plays towards x = 100 and away towards x = 0 for the whole match (TrackingCoordinates court, rink or pitch). In ice hockey and basketball no attack direction comes from the source, so for each side and period, when that side’s shots sit in the wrong half (x < 50 for home, x > 50 for away), all its positions in that period are mirrored (x → 100 − x, y → 100 − y); when a side has no shots in a period, it borrows the direction from the other side and from the adjacent periods. In football and basketball the source counts y from the opposite side to the one its tracked events use, so we serve 100 − y: a spot then carries the same y here as in /tracking/events (and, for football, the ball track). Football spots are never mirrored; a touchline restart sits at y 100 on the home side’s left or y 0 on its right, looking towards x = 100, and a corner kick at x 0 or 100. Null if no spot is given."
           },
           "player": {
             "anyOf": [
@@ -69437,7 +70263,7 @@
                 "type": "null"
               }
             ],
-            "description": "dartThrow: the segment number hit (1 – 20, or 25 for the bull); null when the dart missed."
+            "description": "dartThrow: the segment number that scored (1 – 20, or 25 for the bull); null for a dart worth nothing. After a bust, look in `bustHit` for the number."
           },
           "multiplier": {
             "anyOf": [
@@ -69450,7 +70276,7 @@
                 "type": "null"
               }
             ],
-            "description": "dartThrow: 1 for a single, 2 for a double or the bullseye, 3 for a treble, 0 for a miss."
+            "description": "dartThrow: 1 for a single, 2 for a double or the bullseye, 3 for a treble, 0 for a dart worth nothing."
           },
           "ring": {
             "anyOf": [
@@ -69461,7 +70287,7 @@
                 "type": "null"
               }
             ],
-            "description": "dartThrow: the part of the board it landed in."
+            "description": "dartThrow: the part of the board that scored; miss for every dart worth nothing, with the cause in `outcome`."
           },
           "bed": {
             "anyOf": [
@@ -69473,6 +70299,28 @@
               }
             ],
             "description": "dartThrow in a single: which single bed it hit, inner (from the outer bull to the treble) or outer (from the treble to the double), as reported by the source. Null for any other ring, any other event type, and a single the source does not locate."
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DartsOutcome"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "dartThrow: what became of the dart: points, a miss, a bounce-out or a bust. Null on any other event, and if the source is silent about it."
+          },
+          "bustHit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DartsHit"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "dartThrow whose `outcome` is bust: where on the board it landed, although nothing was scored. Null for all other darts and events."
           },
           "doubleAttempt": {
             "anyOf": [
@@ -69551,6 +70399,8 @@
           "multiplier",
           "ring",
           "bed",
+          "outcome",
+          "bustHit",
           "doubleAttempt",
           "dartsThrown",
           "checkoutDouble",
@@ -69580,6 +70430,60 @@
         "required": [
           "home",
           "away"
+        ],
+        "additionalProperties": false
+      },
+      "DartsHit": {
+        "type": "object",
+        "description": "The spot on the board a dart reached when it earned no points (TimelineDarts.bustHit).",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "description": "Number of the segment: 1 – 20, or 25 for the bull.",
+            "maximum": 9007199254740991,
+            "exclusiveMinimum": 0
+          },
+          "multiplier": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "1 for a single, 2 for a double or the bullseye, 3 for a treble. Null if the source gives no exact spot."
+          },
+          "ring": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DartsRing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The part of the board. Null if the source gives no exact spot."
+          },
+          "bed": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DartsBed"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a single, which of its two beds it was. Null for any other ring."
+          }
+        },
+        "required": [
+          "number",
+          "multiplier",
+          "ring",
+          "bed"
         ],
         "additionalProperties": false
       },
@@ -70196,6 +71100,327 @@
           "timeline",
           "spots",
           "rally"
+        ],
+        "additionalProperties": false
+      },
+      "PlayerHitRate": {
+        "type": "object",
+        "description": "How the latest matches of a player compare with a line: a count of what happened, not a forecast.",
+        "properties": {
+          "player": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlayerRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who it is about. Null if no match was counted."
+          },
+          "stat": {
+            "type": "string",
+            "description": "The figure you sent as `stat`."
+          },
+          "line": {
+            "type": "number",
+            "description": "The number you sent as `line`."
+          },
+          "games": {
+            "type": "integer",
+            "description": "How many matches the counts rest on. There may be fewer than `last`: a match without the player on the field has no line and is left out.",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "over": {
+            "type": "integer",
+            "description": "How many were higher than the line.",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "under": {
+            "type": "integer",
+            "description": "How many were lower than the line.",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "push": {
+            "type": "integer",
+            "description": "How many hit the line exactly, which takes a whole number.",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "average": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Mean of the figure in those matches, to 2 decimals. Null if none was counted."
+          },
+          "median": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Middle value of the figure in those matches. Null if none was counted."
+          },
+          "from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the earliest of those matches began."
+          },
+          "to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the latest of those matches began."
+          },
+          "gamesWithoutFigure": {
+            "type": "integer",
+            "description": "Matches in the same span that the player did play, with a line that lacks the figure. They are in no count and take no place among the `last`.",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "gamesWithoutData": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Matches of the team in the same span without any line of the player on our side. Null as long as we cannot tell."
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HitRateMatch"
+            },
+            "description": "The matches behind the counts, the latest first."
+          }
+        },
+        "required": [
+          "player",
+          "stat",
+          "line",
+          "games",
+          "over",
+          "under",
+          "push",
+          "average",
+          "median",
+          "from",
+          "to",
+          "gamesWithoutFigure",
+          "gamesWithoutData",
+          "matches"
+        ],
+        "additionalProperties": false
+      },
+      "HitRateMatch": {
+        "type": "object",
+        "description": "A single match in PlayerHitRate.",
+        "properties": {
+          "fixtureId": {
+            "type": "integer",
+            "description": "Fixture id assigned by DataSportsAPI.",
+            "maximum": 9007199254740991,
+            "exclusiveMinimum": 0
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it began.",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "league": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeagueRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The competition. Cups and preseason are treated like the rest; send `league` to stay within one. Null if we no longer keep the match."
+          },
+          "side": {
+            "$ref": "#/components/schemas/Side",
+            "description": "Whether the player’s team was home or away."
+          },
+          "team": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TeamRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The player’s team on that day. Someone who changed clubs has matches of both."
+          },
+          "opponent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TeamRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The other team. Null if we no longer keep the match."
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Time on the field in minutes, to 2 decimals if the seconds are known. Null if the source is silent about it, which does not keep the match out of the count."
+          },
+          "value": {
+            "type": "number",
+            "description": "What the figure was."
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "over",
+              "under",
+              "push"
+            ],
+            "description": "Higher than the line, lower, or equal to it."
+          }
+        },
+        "required": [
+          "fixtureId",
+          "startTime",
+          "league",
+          "side",
+          "team",
+          "opponent",
+          "minutes",
+          "value",
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "FantasyPlayer": {
+        "type": "object",
+        "description": "One player’s total under the scoring you sent.",
+        "properties": {
+          "player": {
+            "$ref": "#/components/schemas/PlayerRef",
+            "description": "Who the total belongs to."
+          },
+          "team": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TeamRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The club in the latest match counted. If the player moved within the league, the row covers both clubs."
+          },
+          "games": {
+            "type": "integer",
+            "description": "How many matches played have a line on our side.",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "points": {
+            "type": "number",
+            "description": "The total: every figure times its weight, added up, to 2 decimals."
+          },
+          "pointsPerGame": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`points` divided by `games`, to 2 decimals."
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FantasyPart"
+            },
+            "description": "The breakdown of the total, in the order you wrote the figures. One that is in none of the player’s lines does not appear."
+          }
+        },
+        "required": [
+          "player",
+          "team",
+          "games",
+          "points",
+          "pointsPerGame",
+          "parts"
+        ],
+        "additionalProperties": false
+      },
+      "FantasyPart": {
+        "type": "object",
+        "description": "The share of a single figure in FantasyPlayer.points.",
+        "properties": {
+          "stat": {
+            "type": "string",
+            "description": "Name of the figure."
+          },
+          "value": {
+            "type": "number",
+            "description": "The figure itself, added up for the player."
+          },
+          "points": {
+            "type": "number",
+            "description": "`value` times your weight, to 2 decimals."
+          },
+          "games": {
+            "type": "integer",
+            "description": "How many lines have the figure. That can be fewer than the player’s `games`, since the source leaves it out of some.",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "stat",
+          "value",
+          "points",
+          "games"
         ],
         "additionalProperties": false
       },
@@ -71180,7 +72405,7 @@
       },
       "WsOdds": {
         "type": "object",
-        "description": "On odds:{fixtureId}: prices have moved. The main market, which is the result in football and the winner in tennis and volleyball, follows within roughly a second. In basketball and ice hockey during play, prices and suspensions go out the moment we get them, provided the bookmaker’s live prices reach us. A line that moves shows as two markets there: the former one with `suspended` true, the new one added. After a break in those live prices, a market whose regular prices are built on another margin may keep to them, one read every 30 s, up to its end. Whatever is left (all other prices, suspensions and new markets, plus the settlement flags) is read every 30 s during the match and every 2 minutes ahead of it, or every 10 or 30 minutes ahead of it while many fixtures are being followed. Hold on to the snapshot (an Odds, as returned by GET /v2/fixtures/{id}/odds) and merge every frame into it by market `key`. Odds travel exclusively on `odds:{id}`; no other channel includes them.",
+        "description": "On odds:{fixtureId}: prices have moved. Six sports (football, tennis, table tennis, volleyball, basketball and ice hockey) have their in-play changes, suspensions included, sent the moment we get them, provided the bookmaker’s live prices reach us. A few matches keep to our reads every 30 s instead; of those, only the main market in football, tennis, table tennis and volleyball follows within roughly a second. A line that moves shows as two markets: the former one with `suspended` true, the new one added. After a break in those live prices, a market whose regular prices are built on another margin may keep to them, one read every 30 s, up to its end. Whatever is left (all other prices, suspensions and new markets, plus the settlement flags) is read every 30 s during the match and every 2 minutes ahead of it, or every 10 or 30 minutes ahead of it while many fixtures are being followed. Hold on to the snapshot (an Odds, as returned by GET /v2/fixtures/{id}/odds) and merge every frame into it by market `key`. Odds travel exclusively on `odds:{id}`; no other channel includes them.",
         "properties": {
           "type": {
             "type": "string",
@@ -71694,7 +72919,7 @@
       },
       "WsTrackingStatus": {
         "type": "object",
-        "description": "On tracking:{fixtureId}: sent when the match ends (final) and again when its post-match data has been read (complete). It is also sent with final false when a match is interrupted or suspended, and once more when play resumes.",
+        "description": "On tracking:{fixtureId}: sent when the match ends (final) and again when its post-match data has been read (complete). It is also sent with final false when a match is interrupted or suspended, when play resumes, and when a match that had ended goes on after all.",
         "properties": {
           "type": {
             "type": "string",
@@ -71737,7 +72962,7 @@
           },
           "final": {
             "type": "boolean",
-            "description": "True when the match has ended for good (finished, canceled, abandoned or postponed) and the ball track is closed. False while it is interrupted or suspended, and another frame with false is sent when play resumes."
+            "description": "True when the match has ended for good (finished, canceled, abandoned or postponed) and the ball track is closed. False while it is interrupted or suspended, and another frame with false is sent when play resumes or when a match that had ended goes on after all."
           },
           "complete": {
             "type": "boolean",
@@ -74858,7 +76083,7 @@
         ],
         "description": "Coordinate frame used for a fixture’s positions; each sport has its own. Every x / y / z returned by the tracking endpoints uses it.",
         "x-enumDescriptions": {
-          "pitch": "Football: 0–100 along the pitch (x) and across it (y). Home plays towards x = 100 and away towards x = 0 for both halves; the frame does not turn after the break.",
+          "pitch": "Football: 0–100 along the pitch (x) and across it (y). Home plays towards x = 100 and away towards x = 0 for both halves; the frame does not turn after the break. In the ball track, the timeline and the tracked events the touchline to the home side’s left is y = 100 and the one to its right y = 0.",
           "tennisCourt": "Tennis: millimetres from the middle of the net. x follows the length of the court (around ±11,900 at each baseline), y its width (around ±4,100 at the doubles sidelines), and z gives how high the ball is above the court surface.",
           "court": "Basketball: 0–100 along the court (x) and across it (y). Home shoots at the x = 100 basket and away at the x = 0 one for the whole game; where the source swaps baskets at half-time, timeline positions are converted into this frame. Timeline y is given as 100 minus the source's figure, because the source measures it from the other sideline than its tracked events; tracked events, timeline entries and the ball therefore agree on y.",
           "rink": "Ice hockey: 0–100 along the rink (x) and across it (y). Home attacks the x = 100 goal and away the x = 0 goal in every period. Which end each team really defended changes by period and the source does not report it, so each side’s positions are mirrored per period according to where its shots went.",
@@ -74903,7 +76128,7 @@
           "treble": "The narrow inner ring: the number counts three times.",
           "outerBull": "The ring around the bullseye, worth 25.",
           "bull": "The bullseye itself, worth 50; it counts as a double.",
-          "miss": "Scores 0: the dart landed outside the scoring area or bounced out."
+          "miss": "Scores 0. The dart may have landed outside the scoring area, bounced out or been a bust; TimelineDarts.outcome tells which."
         }
       },
       "DartsBed": {
@@ -74916,6 +76141,22 @@
         "x-enumDescriptions": {
           "inner": "The single bed nearer the centre, from the outer bull out to the treble ring.",
           "outer": "The single bed nearer the edge, from the treble ring out to the double ring."
+        }
+      },
+      "DartsOutcome": {
+        "type": "string",
+        "enum": [
+          "scored",
+          "miss",
+          "bounceOut",
+          "bust"
+        ],
+        "description": "The fate of a single dart.",
+        "x-enumDescriptions": {
+          "scored": "It earned points.",
+          "miss": "It landed in no bed that counts. After a bust, the darts of the visit that were never thrown are listed with this value as well.",
+          "bounceOut": "It did not stay in the board and is worth 0. Where it struck is not known.",
+          "bust": "It landed in a bed, but took more than the points left, left exactly 1, or reached 0 without a double, so the visit is worth 0. TimelineDarts.bustHit has the bed."
         }
       },
       "TableTennisPointFlag": {
@@ -75112,7 +76353,7 @@
           "unknown_fixture": "The id in fixture:{id} — or in odds:{id}, tracking:{id} or scoutScore:{id} — is not a fixture DataSportsAPI issued; REST answers 404 not_found for that id. It does not count as one of your channels.",
           "unknown_race": "race:{id} does not point to a race: it is a season or session id, or an id DataSportsAPI never issued. /v2/races/{id} returns 404 for the same id. It does not count as one of your channels.",
           "unknown_team": "team:{id} refers to a team id DataSportsAPI never issued (take ids from a fixture’s home / away or from /v2/teams). The REST API returns 404 not_found for the same id.",
-          "history_not_in_plan": "You subscribed to fixture:{id}, odds:{id}, tracking:{id} or race:{id} for a match that kicked off, or a race that began, before the first day of your plan's history; `message` names that day. A REST call for that id gets 403 history_not_in_plan too. A refused channel is left out of maxChannels.",
+          "history_not_in_plan": "You subscribed to fixture:{id}, odds:{id}, tracking:{id} or race:{id} for a match that kicked off, or a race that had ended, before the first day of your plan's history; `message` names that day. A REST call for that id gets 403 history_not_in_plan too. A refused channel is left out of maxChannels.",
           "not_subscribed": "A resync / unsubscribe targeted a channel this connection has not joined.",
           "too_many_channels": "This connection has reached its maxChannels limit.",
           "snapshot_failed": "Building the snapshot failed; retry with resync. For league:{id}, this also happens when the league id could not be verified at that moment, in which case subscribe again.",
@@ -75270,7 +76511,7 @@
               "historyFrom": {
                 "type": "string",
                 "format": "date",
-                "description": "history_not_in_plan only: the first day your plan can read."
+                "description": "The first UTC day your plan can read. On a 403 history_not_in_plan, and on a 404 no_data when the one match that fits is older than that."
               },
               "upgradeUrl": {
                 "type": "string",
