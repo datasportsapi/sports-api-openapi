@@ -3,7 +3,7 @@
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "info": {
     "title": "DataSportsAPI",
-    "version": "2026-12-31",
+    "version": "2027-01-02",
     "summary": "Real-time sports data over REST for 26 sports — scores, schedules, lineups, match statistics, tables, and team, player and league profiles.",
     "description": "One consistent data model for 26 sports: fixtures and live scores, lineups and statistics, standings, plus teams, players and leagues, delivered in real time over REST, WebSocket and webhooks, with an MCP server your AI assistant connects to.\n\nSuccessful responses use a `{ data, meta? }` envelope; failures return `{ error: { code, message } }` under a matching HTTP status. All ids are DataSportsAPI ids. Each component schema documents its fields, units and enum values, as does the data model (https://datasportsapi.com/markdown/reference.md). The WebSocket stream, webhooks and widgets are documented at https://datasportsapi.com/docs/.\n\nAvailability: live. Free is a 3-day trial with 100 requests in total and no card. When it ends, or once those requests are used up, your keys pause until you choose a paid plan; from then on they run again, with nothing to change in your code. Paused keys answer 402 free_trial_ended.",
     "contact": {
@@ -2526,7 +2526,7 @@
           "fixtures"
         ],
         "summary": "Changed fixtures",
-        "description": "Every fixture whose result has moved since a time you name, the earliest change first. A result moves with a score, a status, a winner or a result note, so goals, new periods, finals and postponements are here, and so are corrections made long after the final whistle.\n\n**Plans:** Every plan, Free included.",
+        "description": "Every fixture whose result has moved since a time you name, the earliest change first. A result moves with a score, a status, a winner or a result note, so goals, new periods, finals and postponements are here, and so are corrections made long after the final whistle and results that were unconfirmed until now.\n\n**Plans:** Every plan, Free included.",
         "x-plans": [
           "free",
           "starter",
@@ -4318,7 +4318,7 @@
           "fixtures"
         ],
         "summary": "Head to head",
-        "description": "How the two teams have done against each other in up to ten finished meetings, counted from the home and away side of this fixture. After it ends, the fixture itself is one of them.\n\n**Note:** Teams without a past meeting give data null. managerDuel compares the two managers across every team they have led, and is null if they never faced each other or the sport has none. For the matches behind the numbers, see /v2/fixtures/{id}/h2h/fixtures.\n\n**Plans:** Every plan, Free included.",
+        "description": "How the two teams have done against each other in up to ten finished meetings, counted from the home and away side of this fixture. After it ends, the fixture itself is one of them.\n\n**Note:** Teams without a past meeting give data null. managerDuel compares the two managers across every team they have led, and is null if they never faced each other or the sport has none. Some of these records are our own count; a draw whose result is still unconfirmed is not in it. For the matches behind the numbers, see /v2/fixtures/{id}/h2h/fixtures.\n\n**Plans:** Every plan, Free included.",
         "x-plans": [
           "free",
           "starter",
@@ -6699,7 +6699,7 @@
           "fixtures"
         ],
         "summary": "Team form, all competitions",
-        "description": "What each side did in its last matches before this one, whatever the competition. There are up to five per side, the oldest first, with the opponent, the score and the result.\n\n**Note:** scoreFor belongs to the side itself and scoreAgainst to its opponent; tennis counts sets. Without known matches a list is empty. The lists are part of the fixture: if your plan can read it, you get them complete, including matches from before its history.\n\n**Plans:** Every plan, Free included.",
+        "description": "What each side did in its last matches before this one, whatever the competition. There are up to five per side, the oldest first, with the opponent, the score and the result.\n\n**Note:** scoreFor belongs to the side itself and scoreAgainst to its opponent; tennis counts sets. Without known matches a list is empty. A match with unconfirmed: true has no confirmed result so far. The lists are part of the fixture: if your plan can read it, you get them complete, including matches from before its history.\n\n**Plans:** Every plan, Free included.",
         "x-plans": [
           "free",
           "starter",
@@ -41318,7 +41318,7 @@
                 "type": "null"
               }
             ],
-            "description": "The last moment the result moved. Counted: the score (`current` and `periods` of homeScore / awayScore), the status (type or code), the winner and the result note. So a goal, a new period, the final, a postponement and any later correction count, however late, and so does a game, leg or point decided inside a set (period scores of the set sports) or a Counter-Strike round. Kills in Dota 2 and League of Legends are the exception, because their periods tally kills; a finished game still moves it through `current`. Re-reading a match without those fields changing leaves it alone. A fixture first seen already settled (finished, postponed, …) takes the time of the source’s last change to our copy, or its end if that came after. It lives apart from endTime: a match that was closed or given a result with no final whistle has a time here while endTime is null, and it does not move when an endTime is filled in or taken away later. Age does not erase it. Null for a match that has not started and never changed status, and for a settled one that carries no date at the source. GET /v2/fixtures/changed lists what moved since an instant."
+            "description": "The last moment the result moved. Counted: the score (`current` and `periods` of homeScore / awayScore), the status (type or code), the winner and the result note. So a goal, a new period, the final, a postponement and any later correction count, however late, as does the confirmation of an `unconfirmed` result even at the same score, and so does a game, leg or point decided inside a set (period scores of the set sports) or a Counter-Strike round. Kills in Dota 2 and League of Legends are the exception, because their periods tally kills; a finished game still moves it through `current`. Re-reading a match without those fields changing leaves it alone. A fixture first seen already settled (finished, postponed, …) takes the time of the source’s last change to our copy, or its end if that came after. It lives apart from endTime: a match that was closed or given a result with no final whistle has a time here while endTime is null, and it does not move when an endTime is filled in or taken away later. Age does not erase it. Null for a match that has not started and never changed status, and for a settled one that carries no date at the source. GET /v2/fixtures/changed lists what moved since an instant."
           },
           "scheduledEndTime": {
             "anyOf": [
@@ -42018,6 +42018,10 @@
             ],
             "description": "Sports played in sets or rounds: the length of every finished period. Null for sports the source does not time by period (football, basketball, …) and until the first period is over. Delivered live via WebSocket deltas."
           },
+          "unconfirmed": {
+            "type": "boolean",
+            "description": "True when a match is over but nobody has confirmed its result so far: the score on show may still be replaced, so treat it neither as final nor as a draw. False as soon as the result is confirmed, whether or not the score moves with it, and also if the match is postponed, canceled or given another date. Every other fixture reads false, and so does this one until it ends. Delivered live via WebSocket deltas; /v2/fixtures/changed names the fixture when the value goes back to false."
+          },
           "awayFirst": {
             "anyOf": [
               {
@@ -42191,6 +42195,7 @@
           "awarded",
           "unofficial",
           "durations",
+          "unconfirmed",
           "awayFirst",
           "addedTime",
           "lineupsAvailable",
@@ -42375,6 +42380,10 @@
               }
             ],
             "description": "The away side’s current score, on the same terms."
+          },
+          "unconfirmed": {
+            "type": "boolean",
+            "description": "Same meaning as on Fixture: the match has ended without a confirmed result, so its score is provisional."
           }
         },
         "required": [
@@ -42388,7 +42397,8 @@
           "startTime",
           "status",
           "homeScore",
-          "awayScore"
+          "awayScore",
+          "unconfirmed"
         ],
         "additionalProperties": false
       },
@@ -43969,6 +43979,10 @@
           "finalResultOnly": {
             "type": "boolean",
             "description": "The fixture switched to (true) or away from (false) final-result-only coverage. The source reports this in its REST data only, so the delta goes out as soon as we pick the change up there."
+          },
+          "unconfirmed": {
+            "type": "boolean",
+            "description": "Turns true together with the end of a match that has no confirmed result yet (Fixture.unconfirmed). When it turns false, either the result is now certain, with the score you hold or a new one, or the match does not count as finished any more."
           },
           "xgAvailable": {
             "anyOf": [
@@ -48366,6 +48380,10 @@
               }
             ],
             "description": "Outcome for the team as interpreted by the source; matches settled in overtime or on penalties count as a win for the side that prevailed."
+          },
+          "unconfirmed": {
+            "type": "boolean",
+            "description": "Same meaning as on Fixture: the match has ended without a confirmed result, so its score is provisional."
           }
         },
         "required": [
@@ -48376,7 +48394,8 @@
           "opponent",
           "scoreFor",
           "scoreAgainst",
-          "result"
+          "result",
+          "unconfirmed"
         ],
         "additionalProperties": false
       },
@@ -54153,6 +54172,10 @@
             },
             "description": "Fixture ids for the tie (usable with /v2/fixtures/{id}), in the order our data source gives them."
           },
+          "unconfirmed": {
+            "type": "boolean",
+            "description": "True as long as any fixture of the tie has ended without a confirmed result (Fixture.unconfirmed)."
+          },
           "automaticProgression": {
             "type": "boolean",
             "description": "Flag from our data source indicating the participant advances without playing a fixture."
@@ -54179,6 +54202,7 @@
           "startTime",
           "matchCount",
           "fixtureIds",
+          "unconfirmed",
           "automaticProgression",
           "venue"
         ],
@@ -54574,6 +54598,10 @@
               }
             ],
             "description": "The same for the away side."
+          },
+          "unconfirmed": {
+            "type": "boolean",
+            "description": "Same meaning as on Fixture: the match has ended without a confirmed result, so its score is provisional."
           }
         },
         "required": [
@@ -54585,7 +54613,8 @@
           "startTime",
           "status",
           "homeScore",
-          "awayScore"
+          "awayScore",
+          "unconfirmed"
         ],
         "additionalProperties": false
       },
@@ -56193,6 +56222,10 @@
             ],
             "description": "Sports played in sets or rounds: the length of every finished period. Null for sports our data source does not time by period (football, basketball, …) and until the first period is over. Delivered live through WebSocket deltas."
           },
+          "unconfirmed": {
+            "type": "boolean",
+            "description": "True when a match is over but nobody has confirmed its result so far: the score on show may still be replaced, so treat it neither as final nor as a draw. False as soon as the result is confirmed, whether or not the score moves with it, and also if the match is postponed, canceled or given another date. Every other fixture reads false, and so does this one until it ends. Delivered live via WebSocket deltas; /v2/fixtures/changed names the fixture when the value goes back to false."
+          },
           "awayFirst": {
             "anyOf": [
               {
@@ -56377,6 +56410,7 @@
           "awarded",
           "unofficial",
           "durations",
+          "unconfirmed",
           "awayFirst",
           "addedTime",
           "lineupsAvailable",
@@ -69084,6 +69118,10 @@
           "correction": {
             "type": "boolean",
             "description": "Set on a score moment at which one side’s tally fell below the fixture’s previous moment, meaning the source took a score back (a goal ruled out, a point amended); display it as a correction rather than as a score for `side`. Every other moment reads false, as do some older ones."
+          },
+          "unconfirmed": {
+            "type": "boolean",
+            "description": "How the fixture stands at present, not at that moment: true as long as its result awaits confirmation (Fixture.unconfirmed). Once it is confirmed, the earlier moments of the match read false again too."
           }
         },
         "required": [
@@ -69098,7 +69136,8 @@
           "status",
           "home",
           "away",
-          "correction"
+          "correction",
+          "unconfirmed"
         ],
         "additionalProperties": false
       },
